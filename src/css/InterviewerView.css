@@ -1,0 +1,326 @@
+/* src/css/InterviewerView.css */
+
+:root {
+  --bs-dark-blue: #0A2240; /* Deep, professional blue */
+  --bs-medium-blue: #1C4D7F; /* A slightly lighter blue for accents */
+  --bs-light-blue: #E0ECF7; /* Very light blue for backgrounds */
+  --bs-text-primary: #333333;
+  --bs-text-secondary: #666666;
+  --bs-background: #F9FBFD;
+  --bs-card-bg: #FFFFFF;
+  --bs-border-light: #EBEBEB;
+  --bs-border-medium: #D1D1D1;
+  --bs-shadow-light: rgba(0, 0, 0, 0.05);
+  --bs-shadow-medium: rgba(0, 0, 0, 0.1);
+  --bs-success-green: #28a745;
+  --bs-warning-orange: #ffc107;
+  --bs-error-red: #dc3545;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+  background-color: var(--bs-background);
+  color: var(--bs-text-primary);
+}
+
+.interviewer-view-container {
+  padding: 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.interviewer-view-container h2 {
+  color: var(--bs-dark-blue);
+  margin-bottom: 25px;
+  font-size: 2.2em;
+  font-weight: 600;
+  text-align: center;
+  width: 100%; /* Ensure heading spans full width */
+}
+
+.interviewer-content-wrapper {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr; /* Left column slightly smaller, right column larger */
+  gap: 20px; /* Space between columns */
+  width: 100%;
+  max-width: 1400px; /* Max width for the content wrapper */
+  margin: 0 auto; /* Center the content wrapper */
+  height: calc(100vh - 100px); /* Adjust height to fill viewport, accounting for heading/padding */
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Space between sections in left column */
+}
+
+.right-column {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Ensure right column takes full height */
+}
+
+/* General section styling - applied to status, question-input, questions-sent, compiler-view */
+.status-section,
+.question-input-section,
+.questions-sent-section,
+.compiler-view-section {
+  width: 100%;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: var(--bs-card-bg);
+  box-shadow: 0 3px 10px var(--bs-shadow-light);
+  border: 1px solid var(--bs-border-light);
+  box-sizing: border-box;
+}
+
+.status-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1em;
+  font-weight: 500;
+  border-radius: 6px;
+  background-color: var(--bs-light-blue);
+  border: 1px solid var(--bs-border-light);
+  box-shadow: none;
+  padding: 12px 20px;
+}
+
+.status-section.connected {
+  border-color: var(--bs-success-green);
+  background-color: #e6ffe6;
+}
+
+.status-section.not-connected {
+  border-color: var(--bs-warning-orange);
+  background-color: #fff8e1;
+}
+
+.status-text {
+  color: var(--bs-text-primary);
+}
+
+.status-message-connected {
+  color: var(--bs-success-green);
+}
+
+.status-message-not-connected {
+  color: var(--bs-error-red);
+}
+
+.question-input-section {
+  flex-shrink: 0; /* Prevent it from shrinking */
+}
+
+.question-textarea {
+  width: 100%;
+  min-height: 80px;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px solid var(--bs-border-medium);
+  border-radius: 6px;
+  font-size: 0.95em;
+  box-sizing: border-box;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.question-textarea:focus {
+  outline: none;
+  border-color: var(--bs-medium-blue);
+  box-shadow: 0 0 0 2px rgba(28, 77, 127, 0.15);
+}
+
+.question-textarea::placeholder {
+  color: var(--bs-text-secondary);
+}
+
+.question-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.question-button {
+  background-color: var(--bs-medium-blue);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95em;
+  font-weight: 600;
+  flex: 1;
+  transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 4px var(--bs-shadow-light);
+}
+
+.question-button:hover {
+  background-color: #143e6a;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px var(--bs-shadow-medium);
+}
+
+.question-button:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px var(--bs-shadow-light);
+}
+
+.next-question-button {
+  background-color: var(--bs-success-green);
+}
+
+.next-question-button:hover {
+  background-color: #218838;
+}
+
+.question-button:disabled {
+  background-color: #e0e0e0;
+  color: #a0a0a0;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.questions-sent-section {
+  flex-grow: 1; /* Allow it to take remaining vertical space */
+  overflow-y: auto; /* Enable scrolling for questions sent list */
+}
+
+.questions-sent-section h3 {
+  color: var(--bs-dark-blue);
+  margin-bottom: 10px;
+  font-size: 1.15em;
+  font-weight: 600;
+}
+
+.questions-sent-list {
+  list-style: none;
+  padding: 0;
+}
+
+.questions-sent-item {
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--bs-border-light);
+}
+
+.questions-sent-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.questions-sent-item p {
+  margin: 0;
+  font-size: 0.9em;
+  line-height: 1.4;
+  color: var(--bs-text-primary);
+}
+
+.questions-sent-item b {
+  color: var(--bs-text-secondary);
+  font-weight: 600;
+}
+
+.compiler-view-section {
+  flex-grow: 1; /* Allow it to take remaining vertical space */
+  display: flex;
+  flex-direction: column;
+  width: 100%; /* Ensure it spans full width of its column */
+  box-sizing: border-box; /* Include padding/border in element's total width */
+}
+
+.compiler-view-section h3 {
+  color: var(--bs-dark-blue);
+  margin-bottom: 10px;
+  font-size: 1.15em;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.activity-info {
+  margin-bottom: 10px;
+  font-size: 0.85em;
+  color: var(--bs-text-secondary);
+  flex-shrink: 0;
+}
+
+.activity-info b {
+  color: var(--bs-text-primary);
+}
+
+.ace-editor-container {
+  width: 100%;
+  height: 100%; /* Ensure it takes full height of its parent */
+  flex-grow: 1; /* Allow editor to take remaining vertical space */
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--bs-border-medium);
+  box-shadow: inset 0 1px 3px var(--bs-shadow-light);
+}
+
+/* Override Ace Editor default background */
+.ace_editor {
+  background-color: #212529 !important;
+  color: #E0E0E0 !important;
+}
+
+.stdin-output-section,
+.run-result-section {
+  margin-top: 15px; /* Reduced margin-top */
+  font-size: 0.9em;
+  color: var(--bs-text-secondary);
+  flex-shrink: 0;
+}
+
+.stdin-output-section b,
+.run-result-section b {
+  color: var(--bs-text-primary);
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.stdin-output-section pre,
+.run-result-section pre {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid var(--bs-border-medium);
+  font-family: 'Consolas', 'Menlo', 'Monaco', monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-size: 0.85em;
+  line-height: 1.3;
+}
+
+.stdin-output-section pre {
+  background: #f0f4f7;
+}
+
+.run-result-section pre {
+  background: #e6ffe6;
+  border-color: #a3e0a3;
+}
+
+.timestamp {
+  margin-top: 15px; /* Reduced margin-top */
+  font-size: 0.75em;
+  color: var(--bs-text-secondary);
+  text-align: right;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.no-activity-message {
+  font-size: 1em;
+  color: var(--bs-text-secondary);
+  text-align: center;
+  padding: 40px 0;
+  font-weight: 500;
+}

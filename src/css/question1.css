@@ -1,0 +1,290 @@
+/* Boston Scientific Themed Layout */
+
+/* Wrapper fills entire viewport */
+.layout-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: #F5F6F5;
+  color: #003057;
+  font-family: 'Roboto', system-ui, Helvetica, Arial, sans-serif;
+}
+
+/* Sidebar (Left section) */
+.sidebar {
+  width: 35%;
+  background-color: #FFFFFF;
+  color: #003057;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-right: 2px solid #00A79D;
+}
+
+/* Video container */
+.video {
+  height: 33.33vh;
+  width: 99%;
+  position: fixed;
+  z-index: 1;
+  pointer-events: none; /* This is key */
+}
+
+
+.video-container {
+  position: relative;
+  width: 220px;
+  height: 140px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  background-image: linear-gradient(#FFFFFF, #FFFFFF), linear-gradient(90deg, #00A79D, #003057);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  box-shadow: 0 4px 20px rgba(0, 48, 87, 0.10);
+}
+
+.styled-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.video-label {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  color: #FFFFFF;
+  background-color: rgba(0, 48, 87, 0.7);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.sidebar h1 {
+  font-size: 2.6em;
+  color: #00A79D;
+  margin: 0;
+  font-weight: 700;
+}
+
+/* Right Content Area */
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 60px 30px 30px;
+  background-color: #FFFFFF;
+}
+
+/* Content area layout */
+.content-area-div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-block-upper {
+  padding: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 50px;
+}
+
+.formblock-timer p {
+  background: #003057;
+  padding: 10px;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Form Fields */
+.form-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-block1 {
+  display: flex;
+  justify-content: left;
+  align-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 10px;
+
+}
+
+.form-block label {
+  margin-right: 20px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #003057;
+}
+
+.form-block-btn {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.form-block-btn:disabled {
+  opacity: 0;
+}
+
+.form-block-btn:hover {
+  color: #00A79D;
+}
+
+.compiler {
+  background-color: #1E3A8A;
+  color: #E0E0E0;
+  box-shadow: 0 4px 12px rgba(0, 48, 87, 0.10);
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.compiler-container {
+  display: flex;
+  padding: 10px;
+  flex-direction: column;
+}
+
+.compiler-toolbar {
+  display: flex;
+  gap: 10px;
+  padding: 5px 10px;
+  align-items: center;
+}
+
+.compiler-toolbar textarea {
+  border: 1px solid #00A79D;
+  padding: 10px;
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  color: #003057;
+}
+
+.run-result {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #F5F6F5;
+  border: 1px solid #B0B0B0;
+  border-radius: 6px;
+}
+
+.run-result h4 {
+  margin: 0 0 5px;
+  color: #00A79D;
+  font-weight: 600;
+}
+
+.run-result pre {
+  margin: 0;
+  white-space: pre-wrap;
+  color: #003057;
+}
+
+/* Buttons */
+.button-wrap {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.btn-square {
+  background-color: #00A79D;
+  color: #FFFFFF;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-square:hover:not(:disabled) {
+  background-color: #005566;
+}
+
+.btn-square:disabled {
+  background-color: #B0B0B0;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Ace Editor Styles */
+/* Ace Editor Styles */
+.ace-monokai {
+  border-bottom: 1px solid #B0B0B0;
+}
+
+.ace-monokai .ace_marker-layer .ace_selection {
+  background: #0868BF !important;
+}
+
+.ace-monokai .ace_cursor {
+  color: #00A79D !important;
+}
+
+.ace_print-margin {
+  display: none !important;
+}
+
+.editor {
+  background-color: #005566;
+  /* Removed color: red to allow monokai theme syntax highlighting */
+  height: 400px; /* Ensure consistent height */
+}
+
+/* Focus Warning Modal Styles */
+.focus-warning-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(220, 53, 69, 0.85); /* Bootstrap danger with opacity */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.focus-warning-content {
+  background: #fff;
+  color: #dc3545;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  padding: 2.5rem 2rem 2rem 2rem;
+  text-align: center;
+  max-width: 350px;
+  width: 90vw;
+  border: 2px solid #dc3545;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.focus-warning-content h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  color: #dc3545;
+}
+.focus-warning-content p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
+}

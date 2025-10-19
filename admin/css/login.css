@@ -1,0 +1,69 @@
+/* Container */
+.login-container {
+    width: 600px;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f6f9fc;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Card */
+.login-card {
+    background-color: #fff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Title */
+.login-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #005eb8; /* Boston Scientific blue */
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Form */
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Inputs */
+.login-input {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #333;
+    transition: border-color 0.2s ease;
+}
+
+.login-input:focus {
+    outline: none;
+    border-color: #005eb8;
+    box-shadow: 0 0 0 2px rgba(0, 94, 184, 0.2);
+}
+
+/* Button */
+.login-button {
+    background-color: #005eb8;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.login-button:hover {
+    background-color: #004a99;
+}

@@ -1,0 +1,82 @@
+/* Alert.css */
+.alert {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 15px 30px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 48, 87, 0.10);
+  z-index: 1000;
+  font-family: 'Roboto', system-ui, Helvetica, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 400px;
+  width: 90%;
+  opacity: 0;
+  animation: fadeIn 0.3s forwards;
+}
+
+.alert-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  color: #003057;
+}
+
+.alert p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.alert-close {
+  all: unset;
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: #003057;
+  margin-left: 15px;
+}
+
+.alert-close:hover {
+  color: #00A79D;
+}
+
+.alert.info {
+  background-color: #E0F7FA;
+  border: 2px solid #00A79D;
+}
+
+.alert.error {
+  background-color: #FEE2E2;
+  border: 2px solid #DC2626;
+}
+
+.alert.success {
+  background-color: #D1FAE5;
+  border: 2px solid #10B981;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.alert.exit {
+  animation: fadeOut 0.3s forwards;
+}

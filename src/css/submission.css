@@ -1,0 +1,57 @@
+/* Submission Page Professional Styles */
+
+.submission-bg {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.submission-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(44,62,80,0.10);
+  padding: 3rem 2.5rem;
+  max-width: 400px;
+  text-align: center;
+}
+
+.submission-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf6ed;
+  border-radius: 50%;
+}
+
+.submission-title {
+  font-size: 2rem;
+  color: #1a2533;
+  margin-bottom: 0.5rem;
+}
+
+.submission-message {
+  color: #555;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.submission-btn {
+  background: #0072CE;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(44,62,80,0.07);
+  transition: background 0.2s;
+}
+
+.submission-btn:hover {
+  background: #5633d7;
+} 

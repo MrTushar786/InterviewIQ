@@ -1,0 +1,60 @@
+.go-up-btn {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: linear-gradient(135deg, #005eb8 0%, #0072ce 100%);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width:0;
+  height: 50px;
+  font-size: 2rem;
+  box-shadow: 0 4px 16px rgba(0,32,91,0.15);
+  cursor: pointer;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+  animation: goUpFadeIn 0.5s cubic-bezier(0.4, 0.2, 0.2, 1) both;
+}
+.go-up-btn:hover {
+  background: linear-gradient(135deg, #0072ce 0%, #005eb8 100%);
+  transform: scale(1.08);
+}
+.go-up-btn.enter {
+  animation: goUpSlideIn 0.5s cubic-bezier(0.4, 0.2, 0.2, 1) both;
+}
+.go-up-btn.exit {
+  animation: goUpSlideOut 0.4s cubic-bezier(0.4, 0.2, 0.2, 1) both;
+}
+@keyframes goUpFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes goUpSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes goUpSlideOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.7);
+  }
+} 

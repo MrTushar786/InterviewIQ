@@ -1,0 +1,326 @@
+/* Boston Scientific Inspired Theme */
+
+/* Wrapper fills entire viewport */
+.layout-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: #f4f7fa;
+  color: #003366;
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+
+/* Sidebar (Left section) */
+.sidebar {
+  width: 35%;
+  background-color: #ffffff;
+  color: #005eb8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-right: 2px solid #d1e0ee;
+  box-shadow: 2px 0 8px rgba(0, 94, 184, 0.05);
+}
+
+.submit-div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-header {
+  text-align: center;
+}
+
+.sidebar-header h1 {
+  font-size: 2.8em;
+  color: #005eb8;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sidebar-header p {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  color: #4d637b;
+}
+
+/* Right Content Area */
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 32px 60px 32px 40px;
+  background: #f4f7fa;
+}
+
+.content-area-div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Form Fields */
+.form-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-block label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #003366;
+}
+
+.question-input {
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  background-color: #eaf1f8;
+  color: #003366;
+  border: 1px solid #b3cbe6;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  transition: border 0.2s;
+}
+
+.question-input:disabled {
+  background-color: #e0e6ed;
+  color: #7a8ca3;
+  cursor: not-allowed;
+}
+
+.question-input:focus {
+  outline: none;
+  border-color: #005eb8;
+  box-shadow: 0 0 6px #005eb830;
+}
+
+/* Compiler Styles */
+.compiler {
+  box-shadow: 0 4px 16px rgba(0, 94, 184, 0.08);
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+.compiler-container {
+  display: flex;
+  padding: 10px 0;
+  flex-direction: column;
+}
+
+.compiler-toolbar {
+  display: flex;
+  gap: 12px;
+  padding: 6px 0;
+  align-items: center;
+}
+
+.compiler-input {
+  width: 320px;
+  outline: none;
+  border: 1px solid #b3cbe6;
+  border-radius: 8px;
+  padding: 10px;
+  background: #f4f7fa;
+  color: #003366;
+  font-size: 1rem;
+}
+
+.run-result {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #eaf1f8;
+  border: 1px solid #b3cbe6;
+  border-radius: 6px;
+  color: black;
+}
+
+.run-result h4 {
+  margin: 0 0 6px;
+  color: #005eb8;
+}
+
+.run-result pre {
+  margin: 0;
+  white-space: pre-wrap;
+  color: #003366;
+}
+
+/* Buttons */
+.button-wrap {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.btn-primary-save,
+.btn-primary-next,
+.compiler-run-btn {
+  background-color: #005eb8;
+  color: #fff;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 94, 184, 0.08);
+}
+
+.btn-primary-save:disabled,
+.btn-primary-next:disabled,
+.compiler-run-btn:disabled {
+  background-color: #b3cbe6;
+  color: #ffffff;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid #005eb8;
+  color: #005eb8;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-outline:hover {
+  background-color: #005eb8;
+  color: #fff;
+}
+
+button:disabled {
+  background-color: #e0e6ed;
+  color: #7a8ca3;
+}
+
+/* Ace editor background - Boston Scientific Theme */
+/* Remove border from the editor container */
+.ace-monokai {
+  border-bottom: none !important; /* This was creating a line */
+  border-top: none !important;    /* Add this too in case the line is at the top */
+}
+
+/* Gutter styles - ensure no border or dark background */
+.ace-monokai .ace_gutter {
+  background: #0030577e !important;
+  border: none !important;
+}
+
+/* Ensure the container doesn't introduce top line */
+.compiler-container {
+  border: none !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+
+/* Question Box */
+.question-box-div {
+  display: flex;
+  padding: 16px;
+  justify-content: space-between;
+  flex-direction: column;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 94, 184, 0.04);
+}
+
+
+.form-block2 {
+  display: flex;
+  justify-content: left;
+  align-content: center;
+  align-items: center;
+  gap: 0;
+  margin: 10px;
+
+}
+.form-block-btn {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+}
+.transcription-controls{
+  margin-bottom: 10px;
+}
+.toggled{
+  height: 300px;
+  outline: none;
+  border: none;
+  padding: 20px;
+}
+.toggled:read-only {
+  color: #7a8ca3;
+  background-color: #e0e6ed;
+  border-color: #b3cbe6;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.transcription-controls {
+  display: flex;
+  gap: 10px;
+}
+.btn-square.bg-red-500 {
+  background-color: #DC4405;
+}
+.btn-square.bg-red-500:hover {
+  background-color: #DC4405;
+}
+.btn-square.bg-gray-500 {
+  background-color: #6b7280;
+}
+.btn-square.bg-gray-500:hover {
+  background-color: #4b5563;
+}
+.red{
+  background: #DC4405;
+}
+
+/* Focus Warning Modal Styles */
+.focus-warning-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(220, 53, 69, 0.85); /* Bootstrap danger with opacity */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.focus-warning-content {
+  background: #fff;
+  color: #dc3545;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  padding: 2.5rem 2rem 2rem 2rem;
+  text-align: center;
+  max-width: 350px;
+  width: 90vw;
+  border: 2px solid #dc3545;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.focus-warning-content h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  color: #dc3545;
+}
+.focus-warning-content p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
+}
